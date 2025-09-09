@@ -1,0 +1,174 @@
+<div class="container mt-4">
+  <div class="controls-row d-flex flex-wrap gap-3 align-items-end mb-4">
+    <div>
+      <label for="categoryFilter" class="form-label">Filter by Category</label>
+      <select id="categoryFilter" class="form-select" [(ngModel)]="selectedCategory">
+        <option value="">All Categories</option>
+        <option *ngFor="let cat of categoryOptions" [value]="cat">{{ cat }}</option>
+      </select>
+    </div>
+
+    <div class="search-container">
+      <label class="form-label">Search by Name</label>
+      <div class="input-group">
+        <input type="text" class="form-control" placeholder="Search..." [(ngModel)]="searchTerm">
+        <span class="input-group-text">
+          <i class="bi bi-search"></i>
+        </span>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" (click)="displayAddEvent()">Add New Event</button>
+  </div>
+
+  <table class="table table-hover table-bordered">
+    <thead class="table-light">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Type</th>
+        <th>Location</th>
+        <th>Date</th>
+        <th>Showtime</th>
+        <th>Format</th>
+        <th>Language</th>
+        <th>Tagline</th>
+        <th>Organizer ID</th>
+        <th>Image</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let e of filteredEvents()">
+        <td>{{ e.id }}</td>
+        <td>{{ e.name }}</td>
+        <td>{{ e.category }}</td>
+        <td>{{ e.type }}</td>
+        <td>{{ e.location }}</td>
+        <td>{{ e.date }}</td>
+        <td>{{ e.showtime }}</td>
+        <td>{{ e.format }}</td>
+        <td>{{ e.language }}</td>
+        <td>{{ e.tagline }}</td>
+        <td>{{ e.organizerId }}</td>
+        <td>
+          <img [src]="e.imageUrl" alt="Poster" style="max-width: 100px;" />
+        </td>
+        <td>
+          <div class="action-buttons">
+          <button class="btn btn-sm btn-warning me-2" (click)="editEvent(e)">Update</button>
+          <button class="btn btn-sm btn-danger me-2" (click)="deleteEvent(e.id)">Delete</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="bDisplayEditForm" class="card p-4 mt-4">
+    <h5>Edit Event</h5>
+    <form [formGroup]="addOrEditEvent" (ngSubmit)="editDataInService()">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label>Name</label>
+          <input class="form-control" formControlName="name" />
+        </div>
+        <div class="col-md-6">
+          <label>Category</label>
+          <input class="form-control" formControlName="category" />
+        </div>
+        <div class="col-md-6">
+          <label>Location</label>
+          <input class="form-control" formControlName="location" />
+        </div>
+        <div class="col-md-6">
+          <label>Organizer ID</label>
+          <input class="form-control" formControlName="organizerId" />
+        </div>
+        <div class="col-md-12">
+          <label>Image URL</label>
+          <input type="text" class="form-control" formControlName="imageUrl" />
+        </div>
+        <div class="col-md-6">
+          <label>Type</label>
+          <input class="form-control" formControlName="type" />
+        </div>
+        <div class="col-md-6">
+          <label>Showtime</label>
+          <input class="form-control" type="time" formControlName="showtime" />
+        </div>
+        <div class="col-md-6">
+          <label>Format</label>
+          <input class="form-control" formControlName="format" />
+        </div>
+        <div class="col-md-6">
+          <label>Language</label>
+          <input class="form-control" formControlName="language" />
+        </div>
+        <div class="col-md-12">
+          <label>Tagline</label>
+          <textarea class="form-control" formControlName="tagline"></textarea>
+        </div>
+      </div>
+      <button class="btn btn-primary mt-3" type="submit">Save Changes</button>
+    </form>
+  </div>
+
+  <div *ngIf="bDisplayInsertEventForm" class="card p-4 mt-4">
+    <h5>Insert Event</h5>
+    <form [formGroup]="addOrEditEvent" (ngSubmit)="addDataInBackend()">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label>ID</label>
+          <input class="form-control" formControlName="id" />
+        </div>
+        <div class="col-md-6">
+          <label>Name</label>
+          <input class="form-control" formControlName="name" />
+        </div>
+        <div class="col-md-6">
+          <label>Category</label>
+          <input class="form-control" formControlName="category" />
+        </div>
+        <div class="col-md-6">
+          <label>Location</label>
+          <input class="form-control" formControlName="location" />
+        </div>
+        <div class="col-md-6">
+          <label>Date</label>
+          <input class="form-control" type="date" formControlName="date" />
+        </div>
+        <div class="col-md-6">
+          <label>Organizer ID</label>
+          <input class="form-control" formControlName="organizerId" />
+        </div>
+        <div class="col-md-6">
+          <label>Image URL</label>
+          <input type="text" class="form-control" formControlName="imageUrl" />
+        </div>
+        <div class="col-md-6">
+          <label>Type</label>
+          <input class="form-control" formControlName="type" />
+        </div>
+        <div class="col-md-6">
+          <label>Showtime</label>
+          <input class="form-control" type="time" formControlName="showtime" />
+        </div>
+        <div class="col-md-6">
+          <label>Format</label>
+          <input class="form-control" formControlName="format" />
+        </div>
+        <div class="col-md-6">
+          <label>Language</label>
+          <input class="form-control" formControlName="language" />
+        </div>
+        <div class="col-md-12">
+          <label>Tagline</label>
+          <textarea class="form-control" formControlName="tagline"></textarea>
+        </div>
+      </div>
+      <button class="btn btn-primary mt-3" type="submit">Submit</button>
+    </form>
+  </div>
+</div>

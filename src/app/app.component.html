@@ -1,0 +1,15 @@
+<div class="button-container" *ngIf="bButton === true">
+  <div class="card-box">
+    <h3 class="card-title">Admin Panel</h3>
+    <img src="event.webp">
+    <button class="btn-admin" (click)="gotoAdmin()">Admin</button>
+  </div>
+
+  <div class="card-box">
+    <h3 class="card-title">User Panel</h3>
+    <img src="user.jpg">
+    <button class="btn-user" (click)="gotoUser()">User</button>
+  </div>
+</div>
+
+<router-outlet></router-outlet>

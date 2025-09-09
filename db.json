@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "id": "3",
+      "name": "Vue.js Meetup",
+      "category": "Meetup",
+      "type": "Education",
+      "location": "Los Angeles",
+      "date": "2023-12-05",
+      "organizerId": 103,
+      "showtime": "12:45",
+      "format": "InPerson",
+      "language": "English",
+      "tagline": "Make hello world a new  language",
+      "imageUrl": "vue.png"
+    },
+    {
+      "id": "1",
+      "name": "Avengers",
+      "category": "Movie",
+      "type": "Action",
+      "location": "Pune",
+      "date": "2025-09-08",
+      "organizerId": "101",
+      "showtime": "19:00",
+      "format": "2D",
+      "language": "English, Hindi, Tamil, Telugu",
+      "tagline": "Be ready to save the world",
+      "imageUrl": "avengers.png"
+    }
+  ]
+}

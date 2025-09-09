@@ -1,0 +1,200 @@
+/* === Base Styles === */
+body {
+  background: #f0f2f5;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* === Container === */
+/* .container {
+  padding: 2.5rem;
+  background-color: #fff;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  margin-top: 2rem;
+} */
+
+/* === Controls Row === */
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+/* === Search Box === */
+.search-container {
+  display: flex;
+  align-items: center;
+  background-color: #f7f7f7;
+  border-radius: 1rem;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+  width: 300px;
+}
+
+.search-input {
+  border: none;
+  background: none;
+  font-size: 1rem;
+  padding: 0.5rem;
+  width: 100%;
+  color: #555;
+}
+
+.search-input:focus {
+  outline: none;
+}
+
+.search-button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  color: #a0a0a0;
+  transition: color 0.3s ease;
+}
+
+.search-button:hover {
+  color: #17a2b8;
+}
+
+.search-button svg {
+  vertical-align: middle;
+}
+
+
+.btn {
+  border-radius: 0.75rem;
+  font-weight: 500;
+  padding: 0.75rem 1.25rem;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-success {
+  background-color: #5cb85c;
+  color: #fff;
+}
+
+.btn-warning {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+.btn-primary {
+  background-color: #17a2b8;
+  color: #fff;
+}
+
+
+.table td .btn {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.75rem;
+  border-radius: 0.5rem;
+  font-weight: bold;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+
+.form-control,
+.form-select {
+  border-radius: 0.75rem;
+  border: 1px solid #e0e0e0;
+  background-color: #f7f7f7;
+  padding: 0.75rem 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #17a2b8;
+  box-shadow: 0 0 0 0.2rem rgba(23, 162, 184, 0.25);
+  background-color: #fff;
+}
+
+.form-label {
+  padding: 0.5rem 0;
+  font-weight: 500;
+  color: #343a40;
+}
+
+
+.card {
+  background-color: #fff;
+  border-radius: 1.5rem;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  padding: 2rem;
+}
+
+.card h5 {
+  color: #343a40;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+
+.table {
+  border-collapse: separate;
+  border-spacing: 0 0.5rem;
+  border-radius: 1rem;
+  width: 100%;
+}
+
+.table th,
+.table td {
+  border-top: none !important;
+  padding: 1rem;
+  vertical-align: middle;
+}
+
+.table thead th {
+  background-color: #fff;
+  color: #8c96a0;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.table tbody tr {
+  background-color: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+  transition: all 0.3s ease;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+
+.table td img {
+  border-radius: 0.5rem;
+  width: 100px;
+  height: auto;
+  object-fit: cover;
+}
+.action-buttons{
+  display: flex;
+  flex-direction: column ;
+  gap: 0.5rem;
+  align-items: self-start;
+}
